@@ -18,6 +18,7 @@ const LOCAL_BUSINESS_JSON_LD = {
   "@type": "SportsActivityLocation",
   name: "Reaper HQ Martial Arts Academy",
   description: "Muay Thai, Brazilian Jiu-Jitsu, and MMA for kids, teens, and adults in West Palm Beach, FL.",
+  telephone: "+1-561-200-8329",
   address: {
     "@type": "PostalAddress",
     streetAddress: CONTACT.street,

@@ -1,11 +1,12 @@
-// Email, phone, and socials are placeholders until the business accounts are finalized.
+// Email and socials are placeholders until the business accounts are finalized.
 export const CONTACT = {
   street: "5033B Okeechobee Blvd",
   city: "West Palm Beach, FL",
   zip: "33417",
   mapQuery: "5033B Okeechobee Blvd, West Palm Beach, FL 33417",
   email: "info@reaperhq.com",
-  phone: "Coming soon",
+  phone: "(561) 200-8329",
+  phoneHref: "tel:+15612008329",
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",
 };
@@ -116,21 +117,33 @@ export const SAFETY_POINTS = [
   { title: "Clear progression", body: "Beginners start with fundamentals and advance when they're ready." },
 ];
 
-// Soft-opening schedule (from the gym's flyer). Kids and teen classes are not on it yet.
-export const SCHEDULE: { days: string; classes: { time: string; name: string }[] }[] = [
+export type Audience = "Kids" | "Teens" | "Adults";
+
+// Grand-opening schedule (from the gym's flyer).
+export const SCHEDULE: {
+  days: string;
+  classes: { time: string; name: string; audience: Audience; note?: string }[];
+}[] = [
   { days: "Mon · Wed · Fri", classes: [
-    { time: "7:00 – 8:00 AM", name: "MMA" },
-    { time: "6:00 – 7:15 PM", name: "BJJ (Gi)" },
-    { time: "7:30 – 8:45 PM", name: "Muay Thai" },
+    { time: "6:30 AM", name: "MMA", audience: "Adults" },
+    { time: "3:30 – 4:10 PM", name: "Reaper Cubs (4–6)", audience: "Kids" },
+    { time: "4:10 – 5:00 PM", name: "Kids BJJ (7–11)", audience: "Kids", note: "Mon & Wed only" },
+    { time: "5:10 – 6:00 PM", name: "Bag / Pads · All Levels", audience: "Adults" },
+    { time: "6:30 – 7:45 PM", name: "BJJ (Gi)", audience: "Adults" },
+    { time: "8:00 – 9:15 PM", name: "Muay Thai", audience: "Adults" },
   ] },
   { days: "Tue · Thu", classes: [
-    { time: "6:00 – 7:15 PM", name: "Muay Thai" },
-    { time: "7:30 – 8:45 PM", name: "BJJ (No-Gi)" },
+    { time: "6:30 AM", name: "BJJ (Gi)", audience: "Adults" },
+    { time: "4:10 – 5:00 PM", name: "Kids MMA (7–11)", audience: "Kids" },
+    { time: "5:10 – 6:00 PM", name: "Teen Muay Thai (12–15)", audience: "Teens" },
+    { time: "6:30 – 7:45 PM", name: "Muay Thai", audience: "Adults" },
+    { time: "8:00 – 9:15 PM", name: "BJJ (No-Gi)", audience: "Adults" },
   ] },
   { days: "Saturday", classes: [
-    { time: "10:00 AM", name: "Open Mat – Sparring" },
-    { time: "11:30 AM", name: "BJJ Open Mat" },
-    { time: "1:00 PM", name: "Women's Only Gi Class" },
+    { time: "9:00 AM", name: "Kids Comp Training", audience: "Kids" },
+    { time: "10:15 AM", name: "BJJ Open Mat", audience: "Adults", note: "Members only" },
+    { time: "11:30 AM", name: "Muay Thai Sparring", audience: "Adults", note: "Members only" },
+    { time: "1:00 PM", name: "Women's Only BJJ (Gi)", audience: "Adults" },
   ] },
 ];
 

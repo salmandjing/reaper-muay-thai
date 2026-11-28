@@ -37,13 +37,15 @@ export default function Contact() {
             intro="Tell us who's training and what you're interested in. We'll get back to you to schedule your first class." />
           <dl className="mt-12 space-y-6">
             {[
-              ["Location", `${CONTACT.street}, ${CONTACT.city} ${CONTACT.zip}`],
-              ["Email", CONTACT.email],
-              ["Phone", CONTACT.phone],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="font-heading font-bold text-xs tracking-[0.2em] text-accent uppercase">{k}</dt>
-                <dd className="mt-1 font-body text-lg text-bone/80 tracking-wide">{v}</dd>
+              { label: "Phone", value: CONTACT.phone, href: CONTACT.phoneHref },
+              { label: "Location", value: `${CONTACT.street}, ${CONTACT.city} ${CONTACT.zip}` },
+              { label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+            ].map(({ label, value, href }) => (
+              <div key={label}>
+                <dt className="font-heading font-bold text-xs tracking-[0.2em] text-accent uppercase">{label}</dt>
+                <dd className="mt-1 font-body text-lg text-bone/80 tracking-wide">
+                  {href ? <a href={href} className="hover:text-accent transition-colors">{value}</a> : value}
+                </dd>
               </div>
             ))}
           </dl>

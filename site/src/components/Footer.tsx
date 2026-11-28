@@ -25,6 +25,7 @@ export default function Footer() {
         </nav>
         <div className="space-y-2 font-body text-sm text-bone/50 tracking-wide">
           <p>{CONTACT.street}<br />{CONTACT.city} {CONTACT.zip}</p>
+          <p><a href={CONTACT.phoneHref} className="hover:text-accent">{CONTACT.phone}</a></p>
           <p>{CONTACT.email}</p>
           <div className="flex gap-4 pt-2">
             <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Instagram</a>
